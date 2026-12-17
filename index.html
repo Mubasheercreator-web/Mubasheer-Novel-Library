@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Your personal offline novel library.">
+  <title>Mubasheer Novel Library</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mubasheer Novel Library home">
+      <span class="brand-mark">M</span>
+      <span><b>MUBASHEER</b><small>NOVEL LIBRARY</small></span>
+    </a>
+    <div class="top-actions"><button id="restoreBtn" class="icon-btn" title="Restore backup" aria-label="Restore backup">↧</button><button id="backupBtn" class="icon-btn" title="Backup library" aria-label="Backup library">⇧</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL READING WORLD</div>
+      <h1>Every story.<br><em>One library.</em></h1>
+      <p>Your stories stay on this device, ready whenever you need a break.</p>
+      <button id="addBtn" class="primary-btn">＋ Add novels</button>
+      <input id="fileInput" type="file" accept=".txt,.md,.html,.htm,.pdf" multiple hidden>
+      <input id="backupInput" type="file" accept=".json,application/json" hidden>
+    </section>
+
+    <section class="stats">
+      <div><strong id="bookCount">0</strong><span>BOOKS</span></div>
+      <div><strong id="chapterCount">0</strong><span>CHAPTERS</span></div>
+      <div><strong id="savedCount">0</strong><span>FAVOURITES</span></div>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow">YOUR COLLECTION</div><h2>My library</h2></div>
+      <button id="sortBtn" class="text-btn">Recently added⌄</button>
+    </section>
+    <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your novels..."></label>
+
+    <nav class="filters" aria-label="Library filters">
+      <button class="filter active" data-filter="all">All stories</button>
+      <button class="filter" data-filter="continue">Continue</button>
+      <button class="filter" data-filter="favourites">Favourites</button>
+    </nav>
+    <div id="library" class="library">
+      <div class="empty-state">
+        <div class="empty-icon">▤</div>
+        <h3>Your library is waiting</h3>
+        <p>Add a story file from ChatGPT, Claude or your phone. Your collection will be saved on this device.</p>
+        <button class="primary-btn" id="emptyAddBtn">Import your first novel</button>
+      </div>
+    </div>
+    <p class="privacy-note">◇ Private by design · Stored on this device · No account required</p>
+  </main>
+
+  <footer class="bottom-nav">
+    <span class="nav-active">▤ <small>Library</small></span>
+    <button id="bottomAddBtn">＋ <small>Add story</small></button>
+    <button id="bottomRestoreBtn">↧ <small>Restore</small></button><button id="bottomBackupBtn">⇧ <small>Backup</small></button>
+  </footer>
+
+  <dialog id="readerDialog" class="reader-dialog">
+    <div class="reader-top">
+      <button id="closeReader" class="icon-btn" aria-label="Close reader">←</button>
+      <div class="reader-book-title" id="readerBookTitle">Reading</div>
+      <button id="fontBtn" class="icon-btn" aria-label="Change text size">Aa</button>
+    </div>
+    <div class="reader-progress"><span id="progressBar"></span></div>
+    <div id="readerContent" class="reader-content"></div>
+    <div class="reader-bottom">
+      <button id="prevChapter" class="secondary-btn">← Previous</button>
+      <span id="chapterPosition">Chapter 1</span>
+      <button id="nextChapter" class="primary-btn">Next →</button>
+    </div>
+  </dialog>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <button id="closeDetail" class="dialog-close">✕</button>
+    <div id="detailBody"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

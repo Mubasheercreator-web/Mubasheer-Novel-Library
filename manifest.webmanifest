@@ -1,0 +1,11 @@
+{
+  "name": "Mubasheer Novel Library",
+  "short_name": "Novel Library",
+  "description": "Your personal offline novel library",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1320",
+  "theme_color": "#101827",
+  "orientation": "any",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
